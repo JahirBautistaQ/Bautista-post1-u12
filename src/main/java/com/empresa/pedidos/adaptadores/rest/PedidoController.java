@@ -1,25 +1,35 @@
 package com.empresa.pedidos.adaptadores.rest;
 
-import com.empresa.pedidos.aplicacion.ServicioPedidos;
+import com.empresa.pedidos.adaptadores.facade.FachadaPedidos;
 import com.empresa.pedidos.dominio.Pedido;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Controlador REST de pedidos.
+ */
 @RestController
 @RequestMapping("/api/pedidos")
 public class PedidoController {
 
-    private final ServicioPedidos servicio;
+    private final FachadaPedidos fachada;
 
-    public PedidoController(ServicioPedidos servicio) {
-        this.servicio = servicio;
+    public PedidoController(FachadaPedidos fachada) {
+
+        this.fachada = fachada;
+
     }
 
+    /**
+     * Endpoint para crear pedidos.
+     */
     @PostMapping
-    public ResponseEntity<Pedido> crear(@RequestBody Pedido pedido) {
+    public ResponseEntity<Pedido> crear(
+            @RequestBody Pedido pedido
+    ) {
 
         return ResponseEntity.ok(
-                servicio.procesarPedido(pedido)
+                fachada.crearPedido(pedido)
         );
 
     }
