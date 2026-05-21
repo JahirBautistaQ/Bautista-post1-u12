@@ -3,7 +3,7 @@ package com.empresa.pedidos.dominio.puertos;
 import com.empresa.pedidos.eventos.PedidoProcesadoEvent;
 
 /**
- * Puerto para notificaciones.
+ * Puerto para servicios de notificación.
  */
 public interface ServicioNotificacion {
 

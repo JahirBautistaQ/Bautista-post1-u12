@@ -1,0 +1,25 @@
+package com.empresa.pedidos.infraestructura.notificaciones;
+
+import com.empresa.pedidos.dominio.puertos.ServicioNotificacion;
+import com.empresa.pedidos.eventos.PedidoProcesadoEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
+
+/**
+ * Listener que simula el envío de emails.
+ */
+@Component
+public class NotificacionEmail implements ServicioNotificacion {
+
+    @Override
+    @EventListener
+    public void notificar(PedidoProcesadoEvent evento) {
+
+        System.out.println(
+                "Email enviado para pedido: "
+                        + evento.pedido().getId()
+        );
+
+    }
+
+}

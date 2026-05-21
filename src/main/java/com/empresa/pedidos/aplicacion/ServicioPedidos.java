@@ -1,42 +1,49 @@
 package com.empresa.pedidos.aplicacion;
 
-import com.empresa.pedidos.dominio.EstadoPedido;
+import com.empresa.pedidos.adaptadores.procesadores.ProcesadorPedidoFactory;
 import com.empresa.pedidos.dominio.Pedido;
-import com.empresa.pedidos.dominio.TipoPedido;
+import com.empresa.pedidos.eventos.PedidoProcesadoEvent;
 import com.empresa.pedidos.infraestructura.persistencia.RepositorioPedidosJpa;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ServicioPedidos {
 
+    private final ProcesadorPedidoFactory factory;
     private final RepositorioPedidosJpa repo;
+    private final ApplicationEventPublisher publisher;
 
-    public ServicioPedidos(RepositorioPedidosJpa repo) {
+    public ServicioPedidos(
+            ProcesadorPedidoFactory factory,
+            RepositorioPedidosJpa repo,
+            ApplicationEventPublisher publisher
+    ) {
+
+        this.factory = factory;
         this.repo = repo;
+        this.publisher = publisher;
+
     }
 
     /**
-     * Servicio legacy con lógica mezclada.
+     * Procesa el pedido usando Strategy + Factory.
+     * Luego publica un evento Observer.
      */
     public Pedido procesarPedido(Pedido pedido) {
 
-        if (pedido.getTipo() == TipoPedido.ESTANDAR) {
+        factory.obtener(
+                pedido.getTipo()
+        ).procesar(pedido);
 
-            pedido.setCosto(pedido.getSubtotal() * 1.1);
+        Pedido guardado = repo.save(pedido);
 
-        } else if (pedido.getTipo() == TipoPedido.EXPRESS) {
+        publisher.publishEvent(
+                new PedidoProcesadoEvent(guardado)
+        );
 
-            pedido.setCosto(pedido.getSubtotal() * 1.3);
+        return guardado;
 
-        } else if (pedido.getTipo() == TipoPedido.INTERNACIONAL) {
-
-            pedido.setCosto(pedido.getSubtotal() * 1.5 + 25.0);
-
-        }
-
-        pedido.setEstado(EstadoPedido.PROCESADO);
-
-        return repo.save(pedido);
     }
 
 }
