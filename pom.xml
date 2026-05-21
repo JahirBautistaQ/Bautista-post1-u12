@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
          https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Spring Boot Parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -13,6 +14,7 @@
         <relativePath/>
     </parent>
 
+    <!-- Información del proyecto -->
     <groupId>com.empresa</groupId>
     <artifactId>pedidos</artifactId>
     <version>0.0.1-SNAPSHOT</version>
@@ -20,10 +22,27 @@
     <name>pedidos</name>
     <description>Sistema de gestión de pedidos con patrones de diseño</description>
 
+    <!-- Propiedades -->
     <properties>
+
+        <!-- Java -->
         <java.version>17</java.version>
+
+        <!-- Encoding -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Sonar -->
+        <sonar.projectKey>pedidos-integrado</sonar.projectKey>
+        <sonar.host.url>http://localhost:9000</sonar.host.url>
+
+        <!-- Ruta del reporte JaCoCo -->
+        <sonar.coverage.jacoco.xmlReportPaths>
+            target/site/jacoco/jacoco.xml
+        </sonar.coverage.jacoco.xmlReportPaths>
+
     </properties>
 
+    <!-- Dependencias -->
     <dependencies>
 
         <!-- Spring Web -->
@@ -60,7 +79,7 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- Tests -->
+        <!-- Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -77,13 +96,45 @@
 
     </dependencies>
 
+    <!-- Build -->
     <build>
+
         <plugins>
 
             <!-- Plugin Spring Boot -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- Plugin JaCoCo -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+
+                <executions>
+
+                    <!-- Activa JaCoCo antes de tests -->
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+
+                    <!-- Genera el reporte XML -->
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+
+                    </execution>
+
+                </executions>
+
             </plugin>
 
             <!-- Plugin SonarQube -->
@@ -94,6 +145,7 @@
             </plugin>
 
         </plugins>
+
     </build>
 
 </project>
